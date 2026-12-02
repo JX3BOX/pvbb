@@ -50,7 +50,7 @@ function buildHeadObjFromRoute(to, i18n) {
     const rawKeywords = rawKeywordsKey ? i18n.global.t(rawKeywordsKey) : "";
     const rawDescription = rawDescriptionKey ? i18n.global.t(rawDescriptionKey) : "";
 
-    const title = isMissingI18nValue(rawTitle, rawTitleKey) ? settings?.title : rawTitle;
+    const title = isMissingI18nValue(rawTitle, rawTitleKey) ? (to.meta?.title || settings?.title) : rawTitle;
     const keywords = isMissingI18nValue(rawKeywords, rawKeywordsKey) ? settings?.keywords : rawKeywords;
     const description = isMissingI18nValue(rawDescription, rawDescriptionKey) ? settings?.description : rawDescription;
 

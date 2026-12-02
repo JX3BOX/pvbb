@@ -15,7 +15,7 @@
         </template>
         <Info />
         <template #op-append>
-            <publish-gate v-if="$route.name !== 'joke'" />
+            <publish-gate v-if="$route.name !== 'joke' && !$route.meta.archive" />
         </template>
     </Breadcrumb>
     <LeftSidebar>
@@ -24,7 +24,7 @@
     <Main
         :withoutRight="false"
         :class="{
-            'is-compact-content-page': ['joke', 'emotion', 'collection', 'namespace'].includes($route.name),
+            'is-compact-content-page': $route.meta.archive || ['joke', 'emotion', 'collection', 'namespace'].includes($route.name),
         }"
     >
         <div class="m-main">

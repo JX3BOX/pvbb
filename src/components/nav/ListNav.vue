@@ -30,6 +30,13 @@
                     <span>{{ $t("pages.community.sidebar.apps.namespace") }}</span>
                     <em>Namespace</em>
                 </a>
+                <router-link :to="{ name: 'archive' }" :class="{ on: $route.meta.archive }">
+                    <img v-if="!archiveIconFailed" class="u-icon" :src="getAppIcon('jx3pve')" alt=""
+                        @error="archiveIconFailed = true" />
+                    <el-icon v-else class="u-icon" aria-hidden="true"><Reading /></el-icon>
+                    <span>往昔</span>
+                    <em>jx3pve &amp; yylmacro</em>
+                </router-link>
             </div>
         </div>
 
@@ -106,6 +113,7 @@ export default {
             //     //     name: "剑三题库",
             //     // },
             // ],
+            archiveIconFailed: false,
             tags: [],
             feedback,
             qq: "2471800",
